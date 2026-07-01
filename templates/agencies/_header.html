@@ -132,6 +132,58 @@
   }
   .header-back:hover { border-color: #0066ff; background: #eaf2ff; color: #0066ff; }
 
+  /* Dropdown «Инструменты» */
+  .nav-tools { position: relative; }
+  .nav-tools-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 99px;
+    background: transparent;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+    white-space: nowrap;
+  }
+  .nav-tools-btn:hover { border-color: #0066ff; background: #eaf2ff; color: #0066ff; }
+  .nav-tools-btn svg { transition: transform .2s; flex-shrink: 0; }
+  .nav-tools.open .nav-tools-btn { border-color: #0066ff; background: #eaf2ff; color: #0066ff; }
+  .nav-tools.open .nav-tools-btn svg { transform: rotate(180deg); }
+  .nav-tools-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 210px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px rgba(12,24,48,.12);
+    padding: 6px;
+    display: none;
+    z-index: 100;
+  }
+  .nav-tools.open .nav-tools-panel { display: block; }
+  .nav-tools-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    color: #334155;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .12s, color .12s;
+  }
+  .nav-tools-item:hover { background: #f7f8fb; color: #0066ff; }
+  .nav-tools-item svg { flex-shrink: 0; opacity: .5; }
+  .nav-tools-item:hover svg { opacity: 1; }
+
   /* Responsive */
   @media (max-width: 1100px) {
     .topnav-menu { display: none; }
@@ -141,6 +193,9 @@
     .topnav-inner { padding: 12px 16px; gap: 12px; }
     .logo-text small { display: none; }
     .topnav--with-menu .topnav-cta { display: none; }
+    .nav-tools-btn span { display: none; }
+    .nav-tools-btn { padding: 9px 12px; }
+    .nav-tools-panel { right: 0; }
   }
 </style>
 
@@ -160,11 +215,28 @@
       <a href="#methodology">Методология</a>
       <a href="#faq">FAQ</a>
       <a href="#cities">Города</a>
-      <a href="/konstruktor-rezume/">Конструктор резюме</a>
     </div>
     {% endif %}
 
     <div class="topnav-right">
+      <div class="nav-tools" id="navTools">
+        <button class="nav-tools-btn" onclick="toggleNavTools()" aria-haspopup="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          <span>Инструменты</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="nav-tools-panel">
+          <a href="/konstruktor-rezume/" class="nav-tools-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            Конструктор резюме
+          </a>
+          <a href="/kalkulyator-zarplaty/" class="nav-tools-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            Калькулятор зарплаты
+          </a>
+        </div>
+      </div>
+
       {% if back_link %}
       <a href="/" class="header-back">
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
@@ -179,3 +251,14 @@
     </div>
   </div>
 </nav>
+
+<script>
+  function toggleNavTools() {
+    const el = document.getElementById('navTools');
+    el.classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const el = document.getElementById('navTools');
+    if (el && !el.contains(e.target)) el.classList.remove('open');
+  });
+</script>

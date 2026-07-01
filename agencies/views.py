@@ -134,6 +134,17 @@ def resume_constructor(request):
 def salary_calculator(request):
     from datetime import date as _date
     current_month = _date.today().month
+    context = {
+        "faq_items": FAQ_ITEMS,
+        "ndfl_months": MONTHS_2026,
+        "ndfl_rates": NDFL_RATES,
+        "current_month": current_month,
+        "city_links": CityLink.objects.filter(is_active=True),
+    }
+    return render(request, "agencies/salary_calculator.html", context)
+
+
+def salary_by_profession(request):
     payload = build_payload({
         "profession": request.GET.get("profession", "HR-менеджер"),
         "level": request.GET.get("level", "middle"),
@@ -148,13 +159,9 @@ def salary_calculator(request):
         "industries": payload["industries"],
         "cities": payload["cities"],
         "top_salary_rows": top_table_rows(),
-        "faq_items": FAQ_ITEMS,
         "source_links": SOURCE_LINKS,
-        "ndfl_months": MONTHS_2026,
-        "ndfl_rates": NDFL_RATES,
-        "current_month": current_month,
     }
-    return render(request, "agencies/salary_calculator.html", context)
+    return render(request, "agencies/salary_by_profession.html", context)
 
 
 def salary_api(request):

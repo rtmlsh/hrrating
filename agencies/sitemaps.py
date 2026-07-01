@@ -8,6 +8,7 @@ FALLBACK_DATE = date(2026, 5, 16)
 STATIC_PRIORITIES = {
     "index": 1.0,
     "salary_calculator": 0.9,
+    "salary_by_profession": 0.85,
     "resume_constructor": 0.9,
     "feedback": 0.3,
     "privacy": 0.2,
@@ -19,7 +20,7 @@ class StaticSitemap(Sitemap):
     changefreq = "monthly"
 
     def items(self):
-        return ["index", "salary_calculator", "resume_constructor", "feedback", "privacy", "terms"]
+        return ["index", "salary_calculator", "salary_by_profession", "resume_constructor", "feedback", "privacy", "terms"]
 
     def location(self, item):
         return reverse(item)
