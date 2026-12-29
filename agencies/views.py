@@ -2,7 +2,7 @@ import urllib.request
 import urllib.parse
 import json
 
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Avg
 from django.conf import settings
@@ -206,6 +206,10 @@ def city_index(request, slug):
         })
         return render(request, "agencies/agency_detail.html", ctx)
 
+    from .slug_redirects import SLUG_REDIRECTS
+    if slug in SLUG_REDIRECTS:
+        return redirect(f"/{SLUG_REDIRECTS[slug]}/", permanent=True)
+
     city_page = get_object_or_404(CityPage, slug=slug, is_published=True)
     categories = Category.objects.all()
     category_slug = request.GET.get("spec", "all")
@@ -382,7 +386,12 @@ def _handle_review_post(request, agency):
 def agency_detail(request, city_slug, agency_slug):
     """Детальная страница агентства не-московских городов: /<city_slug>/<agency_slug>/"""
     city_page = get_object_or_404(CityPage, slug=city_slug, is_published=True)
-    agency = get_object_or_404(Agency, slug=agency_slug, city=city_page.city_filter)
+    agency = Agency.objects.filter(slug=agency_slug, city=city_page.city_filter).first()
+    if not agency:
+        from .slug_redirects import SLUG_REDIRECTS
+        if agency_slug in SLUG_REDIRECTS:
+            return redirect(f"/{city_slug}/{SLUG_REDIRECTS[agency_slug]}/", permanent=True)
+        raise Http404
 
     form_errors, captcha_error = {}, False
     if request.method == "POST":
